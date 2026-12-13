@@ -13,16 +13,17 @@ import {
 } from '../db/redisStore.js';
 import type { SessionMessage } from '../db/redisStore.js';
 import { RELATIONSHIP_CONFIG } from '../config/relationshipConfig.js';
+import { isPersonaOwner } from '../config/config.js';
 import { applyEmojis, sanitizeForHistory } from '../utils/emojis.js';
 import { applyMonthlyDecay, clamp, deriveStatus, normalizeRelationship } from '../utils/relationship.js';
 import type { RelationshipState } from '../utils/relationship.js';
 import {
     AiError,
-    ALICE_TURN_SCHEMA,
-    parseAliceTurn,
+    FUBUKI_TURN_SCHEMA,
+    parseFubukiTurn,
     toolRequestArgs,
 } from '../types/ai.js';
-import type { AiMessage, AiToolExecutor, AliceTurn, ToolContext } from '../types/ai.js';
+import type { AiMessage, AiToolExecutor, FubukiTurn, ToolContext } from '../types/ai.js';
 import { ThinkingLevel } from '@google/genai';
 import { chat, SafetyBlockedError } from '../integrations/google.js';
 import type { ChatImage } from '../integrations/google.js';
@@ -60,7 +61,7 @@ const MAX_TOOL_ROUNDS = 2;
 const MODEL_ROW_CAP = 500;
 
 /** Degraded turn placeholder — the user gets an embed, never a fake message. */
-function neutralTurn(): AliceTurn {
+function neutralTurn(): FubukiTurn {
     return {
         message: '',
         emotion: 'worried',
@@ -70,12 +71,12 @@ function neutralTurn(): AliceTurn {
     };
 }
 
-async function askAlice(
+async function askFubuki(
     system: string,
     messages: AiMessage[],
     apiKey?: string,
     images?: ChatImage[],
-): Promise<AliceTurn> {
+): Promise<FubukiTurn> {
     let lastDiagnostics: { textLen: number; finishReason: string | null } = {
         textLen: 0,
         finishReason: 'unknown',
@@ -88,7 +89,7 @@ async function askAlice(
             messages: isRetry
                 ? [...messages, { role: 'user', content: '[system] Return exactly one JSON object now, no prose, no code fences.' }]
                 : messages,
-            schema: ALICE_TURN_SCHEMA,
+            schema: FUBUKI_TURN_SCHEMA,
             // Retry cooler with minimal reasoning: maximizes the chance of valid JSON.
             ...(isRetry ? { temperature: 0.3, thinking: ThinkingLevel.MINIMAL } : {}),
             ...(apiKey ? { apiKey } : {}),
@@ -98,9 +99,9 @@ async function askAlice(
             textLen: text.length,
             finishReason: finishReason ?? 'unknown',
         };
-        const turn = parseAliceTurn(text);
+        const turn = parseFubukiTurn(text);
         if (turn) return turn;
-        console.warn('[ai] Alice turn parse failed', {
+        console.warn('[ai] Fubuki turn parse failed', {
             attempt: attempt + 1,
             model,
             finishReason: finishReason ?? null,
@@ -119,9 +120,9 @@ async function converse(
     executor: AiToolExecutor,
     apiKey?: string,
     images?: ChatImage[],
-): Promise<AliceTurn> {
+): Promise<FubukiTurn> {
     for (let round = 0; ; round++) {
-        const turn = await askAlice(system, messages, apiKey, images);
+        const turn = await askFubuki(system, messages, apiKey, images);
 
         if (!turn.toolCall) return turn;
 
@@ -131,7 +132,7 @@ async function converse(
                 role: 'user',
                 content: '[system] Tools off. Reply in message now.',
             });
-            const finalTurn = await askAlice(system, messages, apiKey, images);
+            const finalTurn = await askFubuki(system, messages, apiKey, images);
             return { ...finalTurn, toolCall: null };
         }
 
@@ -161,9 +162,19 @@ async function generate(
     executor: AiToolExecutor,
     byokKey?: string,
     images?: ChatImage[],
-): Promise<{ reply: string; turn: AliceTurn; degraded: boolean; error?: unknown }> {
+): Promise<{ reply: string; turn: FubukiTurn; degraded: boolean; error?: unknown }> {
     try {
-        const turn = await converse(system, messages, executor, byokKey, images);
+        const latest = messages.at(-1);
+        let turn: FubukiTurn;
+        try {
+            turn = await converse(system, messages, executor, byokKey, images);
+        } catch (err) {
+            // One bad message in the recent history can block every later turn.
+            // Retry once with only the newest message so the chat can recover.
+            if (!(err instanceof SafetyBlockedError) || !latest || messages.length < 2) throw err;
+            console.warn('[ai] Safety block with history; retrying with the latest message only.');
+            turn = await converse(system, [latest], executor, byokKey, images);
+        }
 
         const reply = turn.message.trim();
         if (!reply || reply.length > MAX_SANE_REPLY_LENGTH) {
@@ -286,6 +297,7 @@ async function handleProcess(
         summary,
         styleHint: buildStyleHint(session, userId),
         statusJustChanged,
+        isOwner: isPersonaOwner(userId),
     });
 
     const system = [buildStaticSystemPrompt(persona ?? 'default'), contextPrompt]
@@ -325,7 +337,7 @@ async function handleProcess(
 
     let stopThinking: (() => void) | undefined;
     let reply: string;
-    let turn: AliceTurn;
+    let turn: FubukiTurn;
     let degraded: boolean;
     let generationError: unknown;
     try {
@@ -407,8 +419,8 @@ async function handleProcess(
         { role: 'user', authorId: userId, username: author.username, content, ts: now },
         {
             role: 'assistant',
-            authorId: botUser?.id ?? 'alice',
-            username: botUser?.username ?? 'Alice',
+            authorId: botUser?.id ?? 'fubuki',
+            username: botUser?.username ?? 'Fubuki',
             content: historyReply,
             ts: now,
         },

@@ -7,7 +7,7 @@ export function createTosEmbed(): { embeds: EmbedBuilder[]; components: ActionRo
         .setColor(0xffd700)
         .setTitle('Terms of Service & Privacy Policy')
         .setDescription(
-            'Before using Alice, please review and accept our policies:\n\n' +
+            'Before using Fubuki, please review and accept our policies:\n\n' +
             '• [Terms of Service](https://github.com/AliceAI-bot/Terms/blob/main/Terms.md)\n' +
             '• [Privacy Policy](https://github.com/AliceAI-bot/Terms/blob/main/Privacy.md)\n\n' +
             'By clicking **Agree and Continue**, you acknowledge and accept the terms above.',
@@ -34,7 +34,7 @@ export async function handleTosButton(interaction: MessageComponentInteraction):
     if (interaction.customId === 'accept_tos') {
         await Users.ensure(interaction.user.id);
         await interaction.update({
-            content: '✅ Thanks for accepting! You can now use Alice.',
+            content: '✅ Thanks for accepting! You can now use Fubuki.',
             embeds: [],
             components: [],
         });
@@ -43,7 +43,7 @@ export async function handleTosButton(interaction: MessageComponentInteraction):
 
     if (interaction.customId === 'cancel_tos') {
         await interaction.update({
-            content: '❌ You must accept the Terms of Service to use Alice.',
+            content: '❌ You must accept the Terms of Service to use Fubuki.',
             embeds: [],
             components: [],
         });

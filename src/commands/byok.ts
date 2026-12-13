@@ -17,7 +17,7 @@ import type { Command } from '../types/index.js';
 
 const INFO_DESCRIPTION = [
     '# Bring Your Own Key',
-    '> Use your own Google Gemini API key with Alice instead of',
+    '> Use your own Google Gemini API key with Fubuki instead of',
     '> the shared queue. More uptime for everyone.',
     '',
     '# How to get a key',
@@ -57,7 +57,7 @@ async function buildByokPayload(interaction: ChatInputCommandInteraction | Butto
 export default {
     data: new SlashCommandBuilder()
         .setName('byok')
-        .setDescription('Bring Your Own Key — connect your Google Gemini API key to Alice'),
+        .setDescription('Bring Your Own Key — connect your Google Gemini API key to Fubuki'),
 
     global: true,
     cooldown: 5,

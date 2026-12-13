@@ -3,6 +3,7 @@ import path from 'path';
 
 interface Config {
     devs: string[];
+    owner?: string[];
     moderators: string[];
     logs: {
         blacklist: string;
@@ -30,6 +31,10 @@ function idListed(ids: string[], userId: string | number): boolean {
 
 export function isOwner(userId: string | number): boolean {
     return idListed(getConfig().devs, userId);
+}
+/** True for IDs listed under "owner" in config.json (changes how the persona behaves). */
+export function isPersonaOwner(userId: string | number): boolean {
+    return idListed(getConfig().owner ?? [], userId);
 }
 
 export function isModerator(userId: string | number): boolean {

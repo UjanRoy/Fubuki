@@ -7,7 +7,6 @@ import {
 } from 'discord.js';
 import { Guilds } from '../db/database.js';
 import { getAvailablePersonas } from '../utils/personaLoader.js';
-import { isVoter } from '../utils/voterCheck.js';
 import { baseEmbed, EMBED_COLORS as COLORS } from '../utils/embeds.js';
 import type { Command } from '../types/index.js';
 
@@ -70,11 +69,6 @@ export default {
     cooldown: 5,
 
     execute: async (interaction: ChatInputCommandInteraction): Promise<void> => {
-        const gate = await isVoter(interaction.user.id, 'the /chat command', interaction.client.user?.id);
-        if (gate) {
-            await interaction.reply({ ...gate, flags: 64 }).catch(() => null);
-            return;
-        }
 
         if (!checkAdminPerms(interaction)) {
             await interaction.reply({

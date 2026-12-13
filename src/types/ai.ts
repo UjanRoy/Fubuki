@@ -71,7 +71,7 @@ export function toolRequestArgs(req: ToolRequest): Record<string, unknown> {
     return args;
 }
 
-export interface AliceTurn {
+export interface FubukiTurn {
     message: string;
     emotion: Emotion;
     relationshipDelta: number;
@@ -79,11 +79,11 @@ export interface AliceTurn {
     toolCall: ToolRequest | null;
 }
 
-export const ALICE_TURN_SCHEMA = {
+export const FUBUKI_TURN_SCHEMA = {
     type: 'OBJECT',
     propertyOrdering: ['message', 'emotion', 'relationship_delta', 'memory_action', 'tool_call'],
     properties: {
-        message: { type: 'STRING', description: 'Reply as Alice. Empty only if tool_call set. Follow preset/tools/contract rules. Do not just echo.' },
+        message: { type: 'STRING', description: 'Reply as Fubuki. Empty only if tool_call set. Follow preset/tools/contract rules. Do not just echo.' },
         emotion: { type: 'STRING', format: 'enum', enum: [...EMOTIONS] },
         relationship_delta: {
             type: 'INTEGER',
@@ -150,7 +150,7 @@ function parseToolCall(raw: unknown): ToolRequest | null {
     if (typeof o.name !== 'string' || !TOOL_NAME_SET.has(o.name)) return null;
 
     // ignore_user without a valid action is unusable — drop the whole call
-    // instead of burning a round trip on "Alice needs an action".
+    // instead of burning a round trip on "Fubuki needs an action".
     if (o.name === 'ignore_user' && o.action !== 'ignore' && o.action !== 'unignore') return null;
     const req: ToolRequest = { name: o.name as ToolName };
     if (typeof o.query === 'string' && o.query.trim()) req.query = o.query.trim();
@@ -161,7 +161,7 @@ function parseToolCall(raw: unknown): ToolRequest | null {
     return req;
 }
 
-export function parseAliceTurn(rawText: string): AliceTurn | null {
+export function parseFubukiTurn(rawText: string): FubukiTurn | null {
     const candidate = extractJsonCandidate(rawText);
     if (!candidate) return null;
     let obj: unknown;

@@ -144,7 +144,7 @@ export async function isVoter(
         .setDescription(
             '```md\n' +
             '# Unlock Premium Features!\n' +
-            `> Vote for Alice to unlock ${need}\n` +
+            `> Vote for Fubuki to unlock ${need}\n` +
             '> Takes less than a minute\n' +
             '> Unlocks features for 12 hours\n' +
             "> 💎 You wouldn't need to vote if you had Premium!\n" +

@@ -208,7 +208,7 @@ async function handleTurn(
     }
 
     try {
-        // ToS wall for AI chat: first-timers must accept before Alice replies
+        // ToS wall for AI chat: first-timers must accept before Fubuki replies
         // (slash commands already gate this; DMs/mentions previously bypassed it).
         try {
             const gate = await Users.getGateData(message.author.id);

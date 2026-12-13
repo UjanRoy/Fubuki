@@ -217,7 +217,7 @@ async function prAdd(interaction: ChatInputCommandInteraction, userId: string): 
                                 `# Moderator\n> ${interaction.user.tag} (${interaction.user.id})\n` +
                                 '```',
                             0xffd700,
-                            'Alice Premium Logs',
+                            'Fubuki Premium Logs',
                         ),
                     ],
                 });
@@ -279,7 +279,7 @@ async function bgAdd(interaction: ChatInputCommandInteraction, userId: string, b
                 '🎖️ Badge Awarded!',
                 `### Badge Added\n${badgeDisplay}\n\n🎯 Given to: <@${userId}>\n👤 By: <@${interaction.user.id}>`,
                 0xffd700,
-                'Alice Badge System',
+                'Fubuki Badge System',
             ),
         ],
     });
@@ -298,7 +298,7 @@ async function bgRemove(interaction: ChatInputCommandInteraction, userId: string
                 '💫 Badge Removed',
                 `### Badge Removed\n${badgeDisplay}\n\n🎯 Removed from: <@${userId}>\n👤 By: <@${interaction.user.id}>`,
                 0xff6b6b,
-                'Alice Badge System',
+                'Fubuki Badge System',
             ),
         ],
     });

@@ -1,10 +1,13 @@
 {
+  "owner": [
+    "760057382167379978"
+  ],
   "devs": [
-    "1475404877810106369"
+    "760057382167379978"
   ],
   "moderators": [
     "125012322061123585",
-    "1475404877810106369",
+    "760057382167379978",
     "711332165538807900",
     "1321039381724794911"
   ],
@@ -13,23 +16,133 @@
     "flagged_Content": "1400520762883838023",
     "premium": "1400529439187538000"
   },
-  "devGuild": "1054229727608590370",
+  "devGuild": "1581573794454184040",
   "badges": {
-    "bug hunter": "<:bugHunter:1400780610741600318> bug hunter",
-    "premium user": "<:prem:1400780420597157940> premium user",
-    "developer": "<:dev:1400780190636052483> developer",
-    "staff": "<:mod:1400779892425101343> staff"
+    "bug hunter": "🐛 bug hunter",
+    "premium user": "💎 premium user",
+    "developer": "🛠️ developer",
+    "staff": "🛡️ staff"
   },
   "emojis": [
-    { "name": "happy", "emoji": "<a:tap:1201983225933594717>" },
-    { "name": "angry", "emoji": "<:Angy:1201982906289889360>" },
-    { "name": "wave", "emoji": "<a:wavee:1547607234454757466>" },
-    { "name": "scared", "emoji": "<a:scared:1201983290458775582>" },
-    { "name": "confused", "emoji": "<a:confused_what:1201983094589239317>" },
-    { "name": "excited", "emoji": "<a:excited:1201983173785813072>" },
-    { "name": "joy", "emoji": "<a:happy:1256947075631808562>" },
-    { "name": "eating", "emoji": "<:eating:1372320024873668668>" },
-    { "name": "dizzy", "emoji": "<a:dizzy_chinoko:1230832283095662643>" },
-    { "name": "wtf", "emoji": "<:elainawtf:1547607310669586652>" }
+    {
+      "name": "happy",
+      "emoji": "<:happydora:1581649752381194330>"
+    },
+    {
+      "name": "angry",
+      "emoji": "<a:veryangry:1581651525304975504>"
+    },
+    {
+      "name": "wave",
+      "emoji": "<a:nwave:1581652243504046181>"
+    },
+    {
+      "name": "scared",
+      "emoji": "<a:heartattack:1581649749432340591>"
+    },
+    {
+      "name": "confused",
+      "emoji": "<a:batmanthink:1581649742780436631>"
+    },
+    {
+      "name": "excited",
+      "emoji": "<a:excited:1581652852890402919>"
+    },
+    {
+      "name": "joy",
+      "emoji": "<:Heheboy:1581648025707876373>"
+    },
+    {
+      "name": "scared2",
+      "emoji": "<:pepecross:1581648053860049007>"
+    },
+    {
+      "name": "scared3",
+      "emoji": "<a:Pepe_Shoot:1581648050462531674>"
+    },
+    {
+      "name": "bye",
+      "emoji": "<a:peace:1581648046758957076>"
+    },
+    {
+      "name": "nuhuh",
+      "emoji": "<a:nuhuh:1581648040425562142>"
+    },
+    {
+      "name": "sus",
+      "emoji": "<a:ivarroll:1581648037510381659>"
+    },
+    {
+      "name": "hmph",
+      "emoji": "<a:hmph:1581648032535945307>"
+    },
+    {
+      "name": "intimidate",
+      "emoji": "<:Gunpoint:1581648022796763274>"
+    },
+    {
+      "name": "blush",
+      "emoji": "<:tatsumakiblush:1581675163538423848>"
+    },
+    {
+      "name": "noob",
+      "emoji": "<a:noob:1581675159566426162>"
+    },
+    {
+      "name": "gay",
+      "emoji": "<a:gay:1581648020045570169>"
+    },
+    {
+      "name": "verysad",
+      "emoji": "<a:crysad:1581648017549688832>"
+    },
+    {
+      "name": "tease",
+      "emoji": "<a:Chikalenny:1581648010599993386>"
+    },
+    {
+      "name": "dance",
+      "emoji": "<a:dance:1581648005927276624>"
+    },
+    {
+      "name": "sadok",
+      "emoji": "<:sadcatok:1581647999623241799>"
+    },
+    {
+      "name": "smart",
+      "emoji": "<a:bigbrain:1581647992195260526>"
+    },
+    {
+      "name": "bruh",
+      "emoji": "<:SaitamaOk:1581648060080193537>"
+    },
+    {
+      "name": "cry",
+      "emoji": "<:Pepecry:1581648057815007277>"
+    },
+    {
+      "name": "awkward",
+      "emoji": "<a:Wow:1581648072809652336>"
+    },
+    {
+      "name": "vibing",
+      "emoji": "<a:gatoxd:1581659997526560808>"
+    },
+    {
+      "name": "pro",
+      "emoji": "<:qpro:1581659991658602579>"
+    },
+    {
+      "name": "eating",
+      "emoji": "<a:chipscat:1581653479246663824>"
+    },
+    {
+      "name": "dizzy",
+      "emoji": "<a:dizzy:1581653961163808848>"
+    },
+    {
+      "name": "wtf",
+      "emoji": "<:whatthe:1581648068359491636>"
+    }
   ]
 }

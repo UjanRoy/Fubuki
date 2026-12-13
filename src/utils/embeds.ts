@@ -61,7 +61,7 @@ function selfBranded(client: Client | null, color: number, title: string, descri
         .setColor(color)
         .setTitle(title)
         .setDescription(description)
-        .setFooter({ text: 'Alice • Automated notice' })
+        .setFooter({ text: 'Fubuki • Automated notice' })
         .setTimestamp();
     const avatar = client?.user?.displayAvatarURL();
     if (avatar) embed.setThumbnail(avatar);
@@ -91,7 +91,7 @@ export function quotaEmbed(
         client,
         EMBED_COLORS.warning,
         '🌙 Daily Limit Reached',
-        `\`\`\`md\n# Daily Limit Reached\n> Messages used today: ${quota}\n> Vote for Alice to receive +${bonus} bonus messages\n\`\`\`\nVotes unlock extra messages — your limit resets tomorrow.`,
+        `\`\`\`md\n# Daily Limit Reached\n> Messages used today: ${quota}\n> Vote for Fubuki to receive +${bonus} bonus messages\n\`\`\`\nVotes unlock extra messages — your limit resets tomorrow.`,
     );
     const botId = client?.user?.id;
     return { embed, components: botId ? [voteRow(botId)] : [] };

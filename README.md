@@ -1,4 +1,4 @@
-# Alice
+# Fubuki
 
 > Source-available under [PolyForm Noncommercial 1.0.0](LICENSE.md), not OSI-approved open source: noncommercial use only, commercial use needs a separate license.
 

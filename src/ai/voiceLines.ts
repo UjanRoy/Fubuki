@@ -9,9 +9,13 @@ const COOLDOWN_LINES = [
 ];
 
 const BLOCKED_LINES = [
-    'i… cant really respond to that one',
-    'nah, im not touching that one, sorry',
-    'that ones a no from me, sorry',
+    "no. I'm not touching that one.",
+    'Pass. Ask me something else.',
+    "Not going there. Next topic.",
+    "That's a no from me.",
+    'Hard pass. Try again with something worth my time.',
+    "I don't do that one. What else?",
+    'Not happening. Move on.',
 ];
 
 function pick(lines: readonly string[]): string {

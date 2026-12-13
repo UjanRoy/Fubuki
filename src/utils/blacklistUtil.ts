@@ -22,14 +22,14 @@ export function buildBlacklistResponse(reason: string, client?: Client): Blackli
         .setColor(0xffb7e1)
         .setDescription(
             '```md\n' +
-            '# Sorry, you can\'t use Alice right now!\n' +
+            '# Sorry, you can\'t use Fubuki right now!\n' +
             'Your access has been *suspended* due to:\n' +
             `> **${reason}**\n` +
             '```\n' +
             'If you think this is a mistake, you can appeal below! 💌',
         )
         .setFooter({
-            text: 'Alice • Appeal if you believe this is an error',
+            text: 'Fubuki • Appeal if you believe this is an error',
             ...(client?.user ? { iconURL: client.user.displayAvatarURL() } : {}),
         });
 
@@ -95,7 +95,7 @@ export async function blacklistUser(req: BlacklistRequest): Promise<BlacklistOut
                             )
                             .setColor(0xff6f91)
                             .setTimestamp()
-                            .setFooter({ text: 'Alice Blacklist Logs' }),
+                            .setFooter({ text: 'Fubuki Blacklist Logs' }),
                     ],
                 });
             }
@@ -112,7 +112,7 @@ export async function blacklistUser(req: BlacklistRequest): Promise<BlacklistOut
                     .setTitle('🚫 Blacklisted!')
                     .setDescription(
                         '```md\n' +
-                        `# Oh no! You've been blacklisted from Alice.\n> Reason: ${req.reason}\n---\nWant to appeal? Click the button below or join the support server.\n` +
+                        `# Oh no! You've been blacklisted from Fubuki.\n> Reason: ${req.reason}\n---\nWant to appeal? Click the button below or join the support server.\n` +
                         '```',
                     )
                     .setColor(0xffb6c1)

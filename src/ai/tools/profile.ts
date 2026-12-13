@@ -7,7 +7,7 @@ import { resolveToolTargetId } from './target.js';
 export const PROFILE_TOOL = 'get_user_profile';
 
 /**
- * Read-only who-is-this lookup from stores Alice already has (no new infra).
+ * Read-only who-is-this lookup from stores Fubuki already has (no new infra).
  * Never exposes raw affection numbers or IDs — band words only.
  */
 export async function executeProfile(ctx: ToolContext, args: Record<string, unknown>): Promise<string> {
@@ -18,7 +18,7 @@ export async function executeProfile(ctx: ToolContext, args: Record<string, unkn
             Users.get(targetId),
             getUserState(targetId).catch(() => null),
         ]);
-        if (!user) return "Alice doesn't know them yet — they haven't talked to her.";
+        if (!user) return "Fubuki doesn't know them yet — they haven't talked to her.";
 
         let username = targetId;
         try {

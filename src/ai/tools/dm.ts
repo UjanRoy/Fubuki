@@ -11,13 +11,13 @@ async function sendDm(ctx: ToolContext, targetId: string, content: string): Prom
         await user.send(applyEmojis(content));
         return `DM sent to ${user.username}.`;
     } catch {
-        return "Alice couldn't DM that user (their DMs may be closed).";
+        return "Fubuki couldn't DM that user (their DMs may be closed).";
     }
 }
 
 export async function executeDm(ctx: ToolContext, args: Record<string, unknown>): Promise<string> {
     const content = typeof args.message === 'string' && args.message.trim() ? args.message.trim() : '';
-    if (!content) return "Alice can't send an empty DM.";
+    if (!content) return "Fubuki can't send an empty DM.";
 
     // No silent first-mention pick: DMing the wrong person is worse than asking.
     if (typeof args.target !== 'string' || !args.target.trim()) {
@@ -33,7 +33,7 @@ export async function executeDm(ctx: ToolContext, args: Record<string, unknown>)
 
     const targetUser = await Users.get(targetId);
     if (!targetUser) {
-        return "That user hasn't used Alice before, so she can't DM them.";
+        return "That user hasn't used Fubuki before, so she can't DM them.";
     }
 
     return sendDm(ctx, targetId, content);

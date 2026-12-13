@@ -7,12 +7,12 @@ export const IGNORE_TOOL = 'ignore_user';
 
 export async function executeIgnore(ctx: ToolContext, args: Record<string, unknown>): Promise<string> {
     const action = args.action === 'unignore' ? 'unignore' : args.action === 'ignore' ? 'ignore' : null;
-    if (!action) return 'Alice needs an action: ignore or unignore.';
+    if (!action) return 'Fubuki needs an action: ignore or unignore.';
 
     const targetId = resolveToolTargetId(ctx, args);
 
     if (targetId === ctx.message.client.user?.id) {
-        return action === 'ignore' ? "Alice can't ignore herself." : "Alice isn't ignoring herself.";
+        return action === 'ignore' ? "Fubuki can't ignore herself." : "Fubuki isn't ignoring herself.";
     }
 
     if (action === 'ignore') {
@@ -31,6 +31,6 @@ export async function executeIgnore(ctx: ToolContext, args: Record<string, unkno
     const durationMin = Math.round(RELATIONSHIP_CONFIG.ignore.durationMs / 60000);
 
     return action === 'ignore'
-        ? `Alice is ignoring ${name} for the next ${durationMin} minutes.`
-        : `Alice is no longer ignoring ${name}.`;
+        ? `Fubuki is ignoring ${name} for the next ${durationMin} minutes.`
+        : `Fubuki is no longer ignoring ${name}.`;
 }

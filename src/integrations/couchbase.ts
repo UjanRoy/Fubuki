@@ -24,7 +24,7 @@ class CouchbaseClient {
             timeouts: { kvTimeout: 10000 },
         });
 
-        const bucket = cluster.bucket('alice');
+        const bucket = cluster.bucket('fubuki');
         const scope = bucket.scope('_default');
 
         await this.ensureCollections(bucket);

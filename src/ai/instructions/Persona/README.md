@@ -1,6 +1,6 @@
 # Personas
 
-This release ships `default.txt` only. It fully defines Alice for self-hosters.
+This release ships `default.txt` only. It fully defines Fubuki for self-hosters.
 
 Other personas (`evil.txt`, `girlfriend.txt`) are private and intentionally
 unreleased — they stay gitignored and are not required to run the bot.

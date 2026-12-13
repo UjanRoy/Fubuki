@@ -53,7 +53,7 @@ function flagReason(info: FlagInfo): string {
 
 function buildTranscript(info: FlagInfo, session: SessionMessage[]): AttachmentBuilder {
     const lines: string[] = [
-        'Alice — flagged content report',
+        'Fubuki — flagged content report',
         `Generated : ${new Date().toISOString()}`,
         `Channel   : ${info.guildId ? `${info.guildId} / ${info.channelId}` : `DM ${info.channelId}`}`,
         `User      : ${info.username} (${info.userId})`,
@@ -92,7 +92,7 @@ function buildFlagPayload(client: Client, info: FlagInfo, transcript: Attachment
             { name: 'Triggered Message', value: info.triggeredContent.replace(/\r?\n/g, ' | ').slice(0, MAX_TRIGGER_PREVIEW) || '(empty)' },
         )
         .setThumbnail(client.user?.displayAvatarURL() ?? null)
-        .setFooter({ text: 'Alice Safety System • auto-generated' })
+        .setFooter({ text: 'Fubuki Safety System • auto-generated' })
         .setTimestamp();
 
     const row = new ActionRowBuilder<ButtonBuilder>().addComponents(

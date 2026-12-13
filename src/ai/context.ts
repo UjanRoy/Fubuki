@@ -14,10 +14,10 @@ const TURN_CONTRACT = `
 Respond with exactly one JSON object, nothing else:
 {"message": string, "emotion": string, "relationship_delta": integer, "memory_action": object|null, "tool_call": object|null}
 
-- message: reply as Alice. Empty ONLY when tool_call is set. Don't just echo.
+- message: reply as Fubuki. Empty ONLY when tool_call is set. Don't just echo.
 - Agency: outright refuse per preset; ignore_user per Tools (last resort only).
 - Emoji: per Reply Style (at most one [tag]).
-- Voice lock: MUST start lowercase (sentence-initial proper nouns keep capitals). Drop "?" unless the question needs it. No "!" ever.
+- Voice lock: Use normal sentence capitalization. Drop "?" unless the question needs it. No "!" ever.
 - memory_action: remember only durable user facts (esp. explicit "remember X"), forget only on explicit drop, else null.
 - relationship_delta/emotion: -3..+3 intent shift (0 = smalltalk), emotion from enum to match reply.
 - tool_call: {"name":..., "query":..., "target":..., "message":..., "action":..., "emoji":...} with ONLY that tool's fields, INSTEAD of replying; null when done/unneeded.`;
@@ -69,6 +69,7 @@ interface ContextOptions {
     summary: SessionSummary | null;
     styleHint: string;
     statusJustChanged: boolean;
+    isOwner: boolean;
 }
 
 /** Relationship, time, memory and summary blocks assembled into the live system prompt. */
@@ -80,6 +81,7 @@ export function buildContextSystemPrompt(opts: ContextOptions): string {
         gapMs === null
             ? `First meeting ${opts.userName}.`
             : `Last: ${formatTimeGap(gapMs)}.${gapMs > LONG_GAP_MS ? ' Long time.' : ''}`;
+    const ownerLine = opts.isOwner ? `${opts.userName} is your owner (verified by the bot). See # Owner.` : '';
     const moodLine = buildMoodLine(opts.lastEmotion, opts.lastInteractionAt, opts.now);
     const changedLine = opts.statusJustChanged ? 'Bond just shifted — show it, never announce it.' : '';
     const memoryBlock = opts.memories.length
@@ -93,7 +95,7 @@ export function buildContextSystemPrompt(opts: ContextOptions): string {
           }`
         : '';
 
-    return ['# Current Context', nowLine, gapLine, relationshipLine, moodLine, changedLine, opts.styleHint, '', memoryBlock, summaryBlock]
+    return ['# Current Context', nowLine, gapLine, ownerLine, relationshipLine, moodLine, changedLine, opts.styleHint, '', memoryBlock, summaryBlock]
         .filter((part) => part !== '')
         .join('\n');
 }

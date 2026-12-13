@@ -4,7 +4,7 @@ import type { UserState } from '../db/redisStore.js';
 import { applyEmojis } from '../utils/emojis.js';
 import { ThinkingLevel } from '@google/genai';
 import { chat } from '../integrations/google.js';
-import { parseAliceTurn } from '../types/ai.js';
+import { parseFubukiTurn } from '../types/ai.js';
 import type { ProcessResult } from './processor.js';
 
 export type GateCheck =
@@ -87,7 +87,7 @@ export async function resolveIgnoredUser(
             maxTokens: 300,
             thinking: ThinkingLevel.MINIMAL,
         });
-        const turn = parseAliceTurn(raw);
+        const turn = parseFubukiTurn(raw);
         if (turn?.toolCall?.name === 'ignore_user' && turn.toolCall.action === 'unignore') {
             await clearIgnored(userId).catch(() => null);
             return { ignoredUntil: null, reply: null };

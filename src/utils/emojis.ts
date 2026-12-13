@@ -9,7 +9,7 @@ interface EmojiCache {
 
 let cache: EmojiCache | null = null;
 
-// Unicode pictographs never render as Alice — only [tags] resolve to emojis.
+// Unicode pictographs never render as Fubuki — only [tags] resolve to emojis.
 // Strip them (plus leftover variation selectors / ZWJ / keycap marks) so model
 // slip never leaks yellow emojis into chat. ASCII [tags] are unaffected.
 const UNICODE_PICTO_RE = /\p{Extended_Pictographic}\uFE0F?/gu;

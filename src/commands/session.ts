@@ -1,6 +1,5 @@
 import { ChatInputCommandInteraction, SlashCommandBuilder } from 'discord.js';
 import type { Command } from '../types/index.js';
-import { isVoter } from '../utils/voterCheck.js';
 import { getSession, resetSession, sessionKey } from '../db/redisStore.js';
 import { baseEmbed, EMBED_COLORS as COLORS } from '../utils/embeds.js';
 
@@ -34,12 +33,6 @@ export default {
                 embeds: [baseEmbed(interaction, '🚫 Not Your Session', '```md\n# Only session participants can reset it\n> Join the conversation first\n```', COLORS.error)],
                 flags: 64,
             }).catch(() => null);
-            return;
-        }
-
-        const gate = await isVoter(interaction.user.id, 'the session reset command', interaction.client.user?.id);
-        if (gate) {
-            await interaction.reply({ ...gate, flags: 64 }).catch(() => null);
             return;
         }
 

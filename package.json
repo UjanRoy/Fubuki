@@ -1,7 +1,7 @@
 {
-  "name": "alice",
+  "name": "fubuki",
   "version": "1.0.0",
-  "description": "Alice AI (source-available under PolyForm Noncommercial 1.0.0, not OSI open source)",
+  "description": "Fubuki AI (source-available under PolyForm Noncommercial 1.0.0, not OSI open source)",
   "main": "dist/src/index.js",
   "type": "module",
   "scripts": {
@@ -26,6 +26,12 @@
   "devDependencies": {
     "@swc/cli": "^0.8.1",
     "@swc/core": "^1.15.43",
-    "@types/async-retry": "^1.4.9"
+    "@types/async-retry": "^1.4.9",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  },
+  "allowScripts": {
+    "couchbase@4.8.0": true,
+    "@swc/core@1.16.30": true
   }
 }

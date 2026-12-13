@@ -51,9 +51,9 @@ export const RELATIONSHIP_CONFIG: RelationshipConfig = {
         lovers: 85,
     },
     usage: {
-        free: 100,
-        premium: 200,
-        voterBonus: 50,
+        free: 1000,
+        premium: 1000,
+        voterBonus: 0,
     },
     ignore: {
         durationMs: 10 * 60 * 1000,

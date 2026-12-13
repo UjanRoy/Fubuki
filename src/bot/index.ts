@@ -53,7 +53,7 @@ async function runner(): Promise<void> {
                 await withBootTimeout('Couchbase', dbReady);
                 console.log(`[boot] couchbase ready in ${Date.now() - startedAt}ms`);
                 await ready(client);
-                console.log(`[boot] Alice fully operational in ${((Date.now() - startedAt) / 1000).toFixed(1)}s`);
+                console.log(`[boot] Fubuki fully operational in ${((Date.now() - startedAt) / 1000).toFixed(1)}s`);
             } catch (error) {
                 console.error(
                     '[boot] Startup failed/timed out — exiting for respawn:',

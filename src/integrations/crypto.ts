@@ -10,7 +10,7 @@ let cachedKey: Buffer | null = null;
 
 function getKey(): Buffer {
     if (!cachedKey) {
-        const salt = Buffer.from('alice-encryption-key-salt-16b!');
+        const salt = Buffer.from('fubuki-encryption-key-salt-16b!');
         cachedKey = scryptSync(password, salt, 32);
     }
     return cachedKey;

@@ -86,13 +86,13 @@ async function buildInfoEmbed(interaction: ChatInputCommandInteraction): Promise
     return baseEmbed(
         interaction,
         '🤖 Bot Information',
-        '```md\n# About Alice\n🌸 Your ever-curious chatter companion ~ (≧◡≦) ♡```',
+        '```md\n# About Fubuki\n🌸 Your ever-curious chatter companion ~ (≧◡≦) ♡```',
     )
         .setImage(botUser.bannerURL({ size: 4096 }) ?? null)
         .addFields(
             {
                 name: '📋 About',
-                value: `> 🌸 Hello there, I'm Alice, your AI friend!\n> Created: <t:${createdUnix}:D> (${since})`,
+                value: `> 🌸 Hello there, I'm Fubuki, your AI friend!\n> Created: <t:${createdUnix}:D> (${since})`,
             },
             {
                 name: '📊 Cluster Info',
@@ -148,7 +148,7 @@ export default {
             '💡 Help Menu',
             '```md\n# Available Categories\n' +
                 '✨ Commands    - Available commands\n' +
-                '🤖 Bot Info    - Information about Alice\n```\n' +
+                '🤖 Bot Info    - Information about Fubuki\n```\n' +
                 '> Select a category below to view more!',
         );
 
@@ -164,7 +164,7 @@ export default {
                 },
                 {
                     label: 'Bot Information',
-                    description: 'View information about Alice',
+                    description: 'View information about Fubuki',
                     value: 'info',
                     emoji: '🤖',
                 },

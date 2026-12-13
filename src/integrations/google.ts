@@ -15,10 +15,10 @@ import type { AiMessage } from '../types/ai.js';
 const MODEL = 'gemini-3.5-flash-lite';
 const DEFAULT = { temperature: 1.3, maxTokens: 1500 } as const;
 const SAFETY_SETTINGS = [
-    { category: HarmCategory.HARM_CATEGORY_HATE_SPEECH, threshold: HarmBlockThreshold.BLOCK_ONLY_HIGH },
+    { category: HarmCategory.HARM_CATEGORY_HATE_SPEECH, threshold: HarmBlockThreshold.BLOCK_NONE },
     { category: HarmCategory.HARM_CATEGORY_SEXUALLY_EXPLICIT, threshold: HarmBlockThreshold.BLOCK_NONE },
-    { category: HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT, threshold: HarmBlockThreshold.BLOCK_ONLY_HIGH },
-    { category: HarmCategory.HARM_CATEGORY_HARASSMENT, threshold: HarmBlockThreshold.BLOCK_ONLY_HIGH },
+    { category: HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT, threshold: HarmBlockThreshold.BLOCK_NONE },
+    { category: HarmCategory.HARM_CATEGORY_HARASSMENT, threshold: HarmBlockThreshold.BLOCK_NONE },
 ];
 
 export class SafetyBlockedError extends AiError {
@@ -251,8 +251,10 @@ function toChatResult(
         (feedback?.blockReason != null && feedback.blockReason !== '') ||
         (!text && finishReason != null && BLOCK_FINISH_REASONS.has(finishReason));
     if (!text && safetyTriggered) {
-        throw new SafetyBlockedError(
-            `Safety filter blocked the response (finishReason=${finishReason ?? 'unknown'}).`,
+                throw new SafetyBlockedError(
+            `Safety filter blocked the response (finishReason=${finishReason ?? 'unknown'}, ` +
+                `blockReason=${String(feedback?.blockReason ?? 'none')}, ` +
+                `categories=${categories.join(',') || 'none'}).`,
             categories,
         );
     }

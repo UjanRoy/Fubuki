@@ -5,7 +5,7 @@ import { baseEmbed, inviteRow } from '../utils/embeds.js';
 export default {
     data: new SlashCommandBuilder()
         .setName('invite')
-        .setDescription('Get invitation links for Alice!'),
+        .setDescription('Get invitation links for Fubuki!'),
 
     global: true,
     cooldown: 5,
@@ -16,7 +16,7 @@ export default {
 
         const embed = baseEmbed(
             interaction,
-            '🌟 Invite Alice',
+            '🌟 Invite Fubuki',
             '```md\n# Hello there! (｀・ω・´)\n> Click the buttons below to get started!\n```',
         );
 
