@@ -279,21 +279,21 @@ function presenceForNow(): { name: string; status: "online" | "idle" } {
     };
   if (hour >= 5 && hour < 11)
     return {
-      name: pick(["morninggg ☀️", "coffee + luna 🐈‍⬛", "touching grass early"]),
+      name: pick(["morninggg ☀️", "coffee + Ujan 💗", "touching grass early"]),
       status: "online",
     };
   if (hour >= 11 && hour < 17)
     return {
-      name: pick(["touching grass 🌱", "with Luna 🐈‍⬛"]),
+      name: pick(["touching grass 🌱", "with Ujan 🥰"]),
       status: "online",
     };
   if (hour >= 17 && hour < 22)
     return {
-      name: pick(["golden hour 🌆", "with Luna 🐈‍⬛", "yapping hour"]),
+      name: pick(["golden hour 🌆", "with Ujan 💞", "yapping hour"]),
       status: "online",
     };
   return {
-    name: pick(["late-night convos 🌙", "overthinking lol", "up w luna 🐈‍⬛"]),
+    name: pick(["late-night convos 🌙", "overthinking lol", "up w Ujan 🥱"]),
     status: "online",
   };
 }

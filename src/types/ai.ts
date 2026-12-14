@@ -1,4 +1,6 @@
 import type { Message } from 'discord.js';
+import { MOD_ACTIONS, isModAction } from '../ai/tools/moderationRules.js';
+import type { ModAction } from '../ai/tools/moderationRules.js';
 
 export type AiRole = 'system' | 'user' | 'assistant';
 
@@ -47,6 +49,7 @@ export const TOOL_NAMES = [
     'ignore_user',
     'react_to_message',
     'get_user_profile',
+    'moderate_member',
 ] as const;
 
 export type ToolName = (typeof TOOL_NAMES)[number];
@@ -63,6 +66,10 @@ export interface ToolRequest {
     message?: string;
     action?: 'ignore' | 'unignore';
     emoji?: string;
+    mod_action?: ModAction;
+    duration_minutes?: number;
+    reason?: string;
+    count?: number;
 }
 
 export function toolRequestArgs(req: ToolRequest): Record<string, unknown> {
@@ -104,14 +111,18 @@ export const FUBUKI_TURN_SCHEMA = {
             type: 'OBJECT',
             nullable: true,
             description: 'Tool instead of reply; null when done/unneeded. Only that tool fields.',
-            propertyOrdering: ['name', 'query', 'target', 'message', 'action', 'emoji'],
+            propertyOrdering: ['name', 'query', 'target', 'message', 'action', 'emoji', 'mod_action', 'duration_minutes', 'reason', 'count'],
             properties: {
                 name: { type: 'STRING', format: 'enum', enum: [...TOOL_NAMES] },
                 query: { type: 'STRING', description: 'web_search ONLY.' },
-                target: { type: 'STRING', description: 'dm/ignore/profile ONLY: <@id>. Omit = current.' },
+                target: { type: 'STRING', description: 'dm/ignore/profile/moderate_member: <@id>. Omit = current (moderate_member: omit when replying to the target; several <@id> allowed).' },
                 message: { type: 'STRING', description: 'dm_user ONLY.' },
                 action: { type: 'STRING', format: 'enum', enum: ['ignore', 'unignore'], description: 'ignore_user ONLY.' },
                 emoji: { type: 'STRING', description: 'react ONLY, Unicode one of ❤️😂🫂😭💀. Rare 3-5%. Never [tag] here.' },
+                mod_action: { type: 'STRING', format: 'enum', enum: [...MOD_ACTIONS], description: 'moderate_member ONLY.' },
+                duration_minutes: { type: 'INTEGER', description: 'moderate_member mute ONLY. Minutes, default 10.' },
+                reason: { type: 'STRING', description: 'moderate_member ONLY. Short, optional.' },
+                count: { type: 'INTEGER', description: 'moderate_member delete_messages ONLY. 1-10, default 1.' },
             },
             required: ['name'],
         },
@@ -152,12 +163,20 @@ function parseToolCall(raw: unknown): ToolRequest | null {
     // ignore_user without a valid action is unusable — drop the whole call
     // instead of burning a round trip on "Fubuki needs an action".
     if (o.name === 'ignore_user' && o.action !== 'ignore' && o.action !== 'unignore') return null;
+    // moderate_member without a valid action is unusable too.
+    if (o.name === 'moderate_member' && !isModAction(o.mod_action)) return null;
     const req: ToolRequest = { name: o.name as ToolName };
     if (typeof o.query === 'string' && o.query.trim()) req.query = o.query.trim();
     if (typeof o.target === 'string' && o.target.trim()) req.target = o.target.trim();
     if (typeof o.message === 'string') req.message = o.message;
     if (o.action === 'ignore' || o.action === 'unignore') req.action = o.action;
     if (typeof o.emoji === 'string' && o.emoji.trim()) req.emoji = o.emoji.trim();
+    if (isModAction(o.mod_action)) req.mod_action = o.mod_action;
+    if (typeof o.duration_minutes === 'number' && Number.isFinite(o.duration_minutes)) {
+        req.duration_minutes = Math.trunc(o.duration_minutes);
+    }
+    if (typeof o.reason === 'string' && o.reason.trim()) req.reason = o.reason.trim().slice(0, 300);
+    if (typeof o.count === 'number' && Number.isFinite(o.count)) req.count = Math.trunc(o.count);
     return req;
 }
 

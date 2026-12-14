@@ -28,9 +28,23 @@ export interface ChannelConfig {
     persona: string;
 }
 
+/** Per-server staff level, handed out by that server's administrators. */
+export type StaffLevel = 'moderator' | 'admin';
+
+/** A user blocked from using the bot in one server. */
+export interface BlockEntry {
+    by: string;
+    at: number;
+    reason: string | null;
+}
+
 export interface GuildData {
     channels: Record<string, ChannelConfig>;
     createdAt: number;
+    /** userId -> staff level, for this server only. */
+    staff?: Record<string, StaffLevel>;
+    /** userId -> block info, for this server only. */
+    blocked?: Record<string, BlockEntry>;
 }
 
 export interface GateData {
@@ -91,7 +105,12 @@ function cloneUser(data: UserData): UserData {
 }
 
 function cloneGuild(data: GuildData): GuildData {
-    return { ...data, channels: { ...data.channels } };
+    return {
+        ...data,
+        channels: { ...data.channels },
+        ...(data.staff ? { staff: { ...data.staff } } : {}),
+        ...(data.blocked ? { blocked: { ...data.blocked } } : {}),
+    };
 }
 
 // In-process read-through caches. Every mutating method invalidates/updates
@@ -274,7 +293,7 @@ class GuildsModel {
         const channels = guild?.channels ?? {};
         const hashed = hashKey(channelId);
         channels[hashed] = { persona: encrypt(persona) };
-        await this.set(guildId, { channels, createdAt: guild?.createdAt ?? Date.now() });
+        await this.set(guildId, { ...(guild ?? {}), channels, createdAt: guild?.createdAt ?? Date.now() });
     }
 
     async removeChannel(guildId: string, channelId: string): Promise<void> {
@@ -283,6 +302,56 @@ class GuildsModel {
         const hashed = hashKey(channelId);
         delete guild.channels[hashed];
         await this.set(guildId, guild);
+    }
+
+    /** Read-modify-write that never drops fields it doesn't know about. */
+    private async update(guildId: string, mutate: (guild: GuildData) => void): Promise<void> {
+        const guild = (await this.get(guildId)) ?? { channels: {}, createdAt: Date.now() };
+        mutate(guild);
+        await this.set(guildId, guild);
+    }
+
+    async getStaffLevel(guildId: string, userId: string): Promise<StaffLevel | null> {
+        const guild = await this.get(guildId);
+        const level = guild?.staff?.[userId];
+        return level === 'moderator' || level === 'admin' ? level : null;
+    }
+
+    async listStaff(guildId: string): Promise<Array<{ userId: string; level: StaffLevel }>> {
+        const guild = await this.get(guildId);
+        const out: Array<{ userId: string; level: StaffLevel }> = [];
+        for (const [userId, level] of Object.entries(guild?.staff ?? {})) {
+            if (level === 'moderator' || level === 'admin') out.push({ userId, level });
+        }
+        return out;
+    }
+
+    async setStaff(guildId: string, userId: string, level: StaffLevel | null): Promise<void> {
+        await this.update(guildId, (guild) => {
+            const staff = { ...(guild.staff ?? {}) };
+            if (level) staff[userId] = level;
+            else delete staff[userId];
+            guild.staff = staff;
+        });
+    }
+
+    async isBlocked(guildId: string, userId: string): Promise<boolean> {
+        const guild = await this.get(guildId);
+        return Boolean(guild?.blocked?.[userId]);
+    }
+
+    async listBlocked(guildId: string): Promise<Array<{ userId: string } & BlockEntry>> {
+        const guild = await this.get(guildId);
+        return Object.entries(guild?.blocked ?? {}).map(([userId, entry]) => ({ userId, ...entry }));
+    }
+
+    async setBlocked(guildId: string, userId: string, entry: BlockEntry | null): Promise<void> {
+        await this.update(guildId, (guild) => {
+            const blocked = { ...(guild.blocked ?? {}) };
+            if (entry) blocked[userId] = entry;
+            else delete blocked[userId];
+            guild.blocked = blocked;
+        });
     }
 
     async getChannel(guildId: string, channelId: string): Promise<string | null> {

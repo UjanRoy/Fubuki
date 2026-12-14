@@ -1,6 +1,6 @@
 import type { Message } from 'discord.js';
 import type { ActionRowBuilder, ButtonBuilder, EmbedBuilder } from 'discord.js';
-import { Users } from '../db/database.js';
+import { Guilds, Users } from '../db/database.js';
 import {
     getSession,
     getSessionSummary,
@@ -32,6 +32,7 @@ import { IGNORE_TOOL, executeIgnore } from './tools/ignore.js';
 import { WEB_SEARCH_TOOL, executeWebSearch } from './tools/webSearch.js';
 import { REACT_TOOL, executeReact } from './tools/react.js';
 import { PROFILE_TOOL, executeProfile } from './tools/profile.js';
+import { MODERATE_TOOL, executeModerate } from './tools/moderate.js';
 import { checkMessageAccess, resolveIgnoredUser } from './gates.js';
 import { resolveUsageQuota, persistDegradedUsage } from './quota.js';
 import { buildContextSystemPrompt, buildStaticSystemPrompt, buildStyleHint, stripBotMention } from './context.js';
@@ -243,6 +244,8 @@ async function handleProcess(
 
     const [user, state] = await Promise.all([Users.ensure(userId), getUserState(userId)]);
     if (user.blacklisted) return null;
+    // Server-level blacklist (set by that server's staff): silent, like the global one.
+    if (message.guildId && (await Guilds.isBlocked(message.guildId, userId).catch(() => false))) return null;
 
     const botId = message.client.user?.id ?? null;
     // Bare mention with nothing else is not a message — never fire an LLM turn on it.
@@ -332,6 +335,7 @@ async function handleProcess(
         if (name === WEB_SEARCH_TOOL) return executeWebSearch(args.query, byokKey);
         if (name === REACT_TOOL) return executeReact(ctx, args);
         if (name === PROFILE_TOOL) return executeProfile(ctx, args);
+        if (name === MODERATE_TOOL) return executeModerate(ctx, args);
         throw new Error(`Unknown tool: ${name}`);
     };
 

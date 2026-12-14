@@ -1,5 +1,6 @@
 import { ChatInputCommandInteraction, SlashCommandBuilder } from 'discord.js';
-import { Users } from '../db/database.js';
+import { Guilds, Users } from '../db/database.js';
+import { STAFF_LABELS } from '../ai/tools/moderationRules.js';
 import { getUserState, usageToday } from '../db/redisStore.js';
 import { checkVote } from '../utils/voterCheck.js';
 import { RELATIONSHIP_CONFIG } from '../config/relationshipConfig.js';
@@ -54,10 +55,15 @@ export default {
                 ? interaction.guild.members.fetch(targetUser.id).catch(() => null)
                 : null;
 
-            const [user, state, member] = await Promise.all([
+            const staffTask = interaction.guildId
+                ? Guilds.getStaffLevel(interaction.guildId, targetUser.id).catch(() => null)
+                : Promise.resolve(null);
+
+            const [user, state, member, staffLevel] = await Promise.all([
                 Users.get(targetUser.id),
                 getUserState(targetUser.id),
                 memberTask,
+                staffTask,
             ]);
 
             const hasVoted = await checkVote(targetUser.id, state);
@@ -130,6 +136,15 @@ export default {
                     },
                 )
                 .setThumbnail(targetUser.displayAvatarURL({ size: 256 }));
+
+            // Server-only badges (given by this server's admins) show up inside servers only.
+            if (interaction.guildId) {
+                embed.addFields({
+                    name: '🏷️ Server Badges',
+                    value: staffLevel ? STAFF_LABELS[staffLevel] : '> No server badges',
+                    inline: false,
+                });
+            }
 
             await interaction.editReply({ embeds: [embed] });
         } catch (err) {

@@ -103,7 +103,7 @@ export function inviteRow(botId: string): ActionRowBuilder<ButtonBuilder> {
     return new ActionRowBuilder<ButtonBuilder>().addComponents(
         linkButton(
             'Add to Server',
-            `https://discord.com/oauth2/authorize?client_id=${botId}&permissions=140126800960&scope=bot`,
+            `https://discord.com/oauth2/authorize?client_id=${botId}&permissions=1239638436934&scope=bot`,
             '➕',
         ),
         linkButton('Support Server', 'https://discord.gg/j2wh9ctD9N', '💫'),
