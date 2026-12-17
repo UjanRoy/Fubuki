@@ -11,7 +11,7 @@ This is a fork of [Alice](https://github.com/AliceAI-bot/Alice) by MaliciousByte
 ## Features
 - Persona-driven chat, set per channel with `/chat`
 - Per-user relationship system (affection score and status) that changes her tone
-- Short memory notes about each user and rolling conversation summaries
+- Short memory notes about each user and rolling conversation summaries- Server moderation by chat: staff with a Moderator or Admin badge can order Fubuki to mute, kick, ban, delete messages or block users
 - Custom animated emoji tags, configured in `config.json`
 - Web search, DM, ignore and reaction tools the AI can decide to use
 - Optional bring-your-own Gemini key (`/byok`)
@@ -24,6 +24,7 @@ This is a fork of [Alice](https://github.com/AliceAI-bot/Alice) by MaliciousByte
 | `/profile` | Show your stats, relationship and badges |
 | `/byok` | Use your own Gemini API key |
 | `/reset_session` | Clear the recent conversation in a channel |
+| `/serverbadge` | Server admins only: give or remove the Moderator / Admin badge for a server |
 | `/help`, `/invite`, `/ping` | Help, invite link, latency |
 | `/operation` | Owner and moderator tools (dev server only) |
 | `/affection` | Owner only: set a user's affection and status (dev server only) |
@@ -73,7 +74,7 @@ This is a fork of [Alice](https://github.com/AliceAI-bot/Alice) by MaliciousByte
    ```
    Rebuild after every code change. `npm run check` type-checks without building.
 
-Invite the bot with the `bot` and `applications.commands` scopes. It does not need Administrator.
+Invite the bot with the `bot` and `applications.commands` scopes. It does not need Administrator. Moderation needs the Kick Members, Ban Members, Timeout Members and Manage Messages permissions.
 
 ## Customising
 - **Personality:** `src/ai/instructions/Persona/default.txt`
